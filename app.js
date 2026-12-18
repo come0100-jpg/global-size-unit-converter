@@ -601,11 +601,11 @@
       [320, 14, 13, 48.5]
     ],
     women: [
-      [215, 4.5, 2.5, 34.5], [220, 5, 3, 35.5], [225, 5.5, 3.5, 36], [230, 6, 4, 37],
-      [235, 6.5, 4.5, 37.5], [240, 7, 5, 38.5], [245, 7.5, 5.5, 39], [250, 8, 6, 40],
-      [255, 8.5, 6.5, 40.5], [260, 9, 7, 41], [265, 9.5, 7.5, 42], [270, 10, 8, 42.5],
-      [275, 10.5, 8.5, 43], [280, 11, 9, 44], [285, 11.5, 9.5, 44.5], [290, 12, 10, 45],
-      [295, 12.5, 10.5, 45.5], [300, 13, 11, 46]
+      [215, 4.5, 2.5, 35], [220, 5, 3, 35.5], [225, 5.5, 3.5, 36], [230, 6, 4, 36.5],
+      [235, 6.5, 4.5, 37.5], [240, 7, 5, 38], [245, 7.5, 5.5, 38.5], [250, 8, 6, 39],
+      [255, 8.5, 6.5, 40], [260, 9, 7, 40.5], [265, 9.5, 7.5, 41], [270, 10, 8, 42],
+      [275, 10.5, 8.5, 42.5], [280, 11, 9, 43], [285, 11.5, 9.5, 44], [290, 12, 10, 44.5],
+      [295, 12.5, 10.5, 45], [300, 13, 11, 45.5]
     ],
     kids: [
       [100, '4C', 4, 3.5, 17.5], [105, '4.5C', 4.5, 4, 18], [110, '5C', 5, 4.5, 19],
@@ -682,7 +682,7 @@
       d = 13 + (n - 1) / 3;
       c = Math.PI * d;
       usRaw = (c - 36.537) / 2.5535;
-      arr.push({ n: n, dia: d, circ: c, us: Math.round(usRaw * 4) / 4, eu: Math.round(c), uk: RING_UK[n - 1] });
+      arr.push({ n: n, dia: d, circ: c, usRaw: usRaw, us: Math.round(usRaw * 4) / 4, eu: Math.round(c), uk: RING_UK[n - 1] });
     }
     return arr;
   })();
@@ -776,6 +776,16 @@
     if (el) el.textContent = text;
   }
 
+  var htmlCache = {};
+  function setHtml(id, html) {
+    if (htmlCache[id] === html) return;
+    htmlCache[id] = html;
+    var el = $(id);
+    if (el) el.innerHTML = html;
+  }
+
+  var shoeListKey = '';
+
   function usFrac(v) {
     var whole = Math.floor(v + 1e-9);
     var frac = Math.round((v - whole) * 4);
@@ -850,6 +860,26 @@
     setText('shoe-th-us', t(usKey));
     setText('shoe-chart-title', t(grpKey));
 
+    /* Input hint + kids US label suggestions */
+    var ph = system === 'kr' ? '265' : (system === 'jp' ? '26.5' : (system === 'us' ? '8.5' : (system === 'uk' ? '7.5' : '42')));
+    if (group === 'kids' && system === 'us') ph = '4C, 1Y';
+    var valEl = $('shoe-value');
+    if (valEl && valEl.placeholder !== ph) valEl.placeholder = ph;
+    var listKey = group + ':' + system;
+    if (listKey !== shoeListKey) {
+      shoeListKey = listKey;
+      if (valEl) {
+        if (group === 'kids' && system === 'us') {
+          var dl = '', di;
+          for (di = 0; di < rows.length; di++) dl += '<option value="' + rows[di].us + '"></option>';
+          $('shoe-us-list').innerHTML = dl;
+          valEl.setAttribute('list', 'shoe-us-list');
+        } else {
+          valEl.removeAttribute('list');
+        }
+      }
+    }
+
     /* Foot length recommendation */
     var recoRow = null, nextRow = null, outOfRange = false;
     var footRaw = $('foot-value').value;
@@ -891,7 +921,7 @@
         '<td>' + r.kr + '</td><td>' + fmtShort(r.jp) + '</td><td>' + fmtShort(r.eu) + '</td><td>' +
         fmtShort(r.uk) + '</td><td>' + shoeUsText(group, r) + '</td></tr>';
     }
-    $('shoe-tbody').innerHTML = html;
+    setHtml('shoe-tbody', html);
   }
 
   /* ------------------------------------------------------------ clothing */
@@ -931,7 +961,7 @@
       html += '<tr data-idx="' + i + '"' + (i === idx ? ' class="is-match"' : '') + '><td>' + x.kr +
         '</td><td>' + x.us + '</td><td>' + x.usNum + '</td><td>' + x.eu + '</td></tr>';
     }
-    $('tops-tbody').innerHTML = html;
+    setHtml('tops-tbody', html);
   }
 
   function renderWaist() {
@@ -963,14 +993,14 @@
       html += '<tr data-idx="' + i + '"' + (i === matchIdx ? ' class="is-match"' : '') + '><td>' +
         rows[i].inD + '</td><td>' + rows[i].cmD + '</td><td>' + rows[i].letter + '</td></tr>';
     }
-    $('waist-tbody').innerHTML = html;
+    setHtml('waist-tbody', html);
   }
 
   function ringMatch(system, val) {
     if (!isFinite(val) || val <= 0) return null;
     var res;
     if (system === 'kr') { res = nearest(RING, function (x) { return x.n; }, val); return { row: res.row, exact: res.diff < 0.001 }; }
-    if (system === 'us') { res = nearest(RING, function (x) { return x.us; }, val); return { row: res.row, exact: res.diff < 0.001 }; }
+    if (system === 'us') { res = nearest(RING, function (x) { return x.usRaw; }, val); return { row: res.row, exact: res.diff < 0.001 }; }
     if (system === 'eu') { res = nearest(RING, function (x) { return x.eu; }, val); return { row: res.row, exact: res.diff < 0.001 }; }
     res = nearest(RING, function (x) { return x.circ; }, val);
     return { row: res.row, exact: res.diff < 0.5 };
@@ -1007,7 +1037,7 @@
         '</td><td>' + fmt1(x.dia) + '</td><td>' + fmt1(x.circ) + '</td><td>' + usFrac(x.us) +
         '</td><td>' + x.uk + '</td><td>' + x.eu + '</td></tr>';
     }
-    $('ring-tbody').innerHTML = html;
+    setHtml('ring-tbody', html);
   }
 
   /* ------------------------------------------------------------- cooking */
@@ -1076,7 +1106,7 @@
 
     if (valid && gRow) {
       var cDisp = Math.round(c), fDisp = Math.round(f);
-      var fanDisp = Math.round((c - 20) / 5) * 5;
+      var fanDisp = Math.round((c - 20) / 10) * 10;
       setText('oven-out-c', String(cDisp));
       setText('oven-out-f', String(fDisp));
       setText('oven-out-gas', exactGas ? gRow.gm : '≈ ' + gRow.gm);
@@ -1097,7 +1127,7 @@
       html += '<tr data-num="' + x.num + '"' + (x === gRow ? ' class="is-match"' : '') + '><td>' + x.gm +
         '</td><td>' + x.c + '</td><td>' + x.f + '</td><td>' + (x.c - 20) + '</td></tr>';
     }
-    $('oven-tbody').innerHTML = html;
+    setHtml('oven-tbody', html);
   }
 
   /* ------------------------------------------------------ everyday units */

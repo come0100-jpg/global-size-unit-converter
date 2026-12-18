@@ -40,7 +40,15 @@ Shoe and clothing size charts are typical values — brands can differ by half a
 
 ## Affiliate disclosure
 
-The gear cards link to AliExpress through affiliate links and the footer links to Gumroad products. Links use `rel="sponsored nofollow noopener"` and the page shows a disclosure: “As an AliExpress Affiliate, we earn from qualifying purchases at no extra cost to you.”
+The five gear cards link to AliExpress through affiliate links (tracking ID `utility-size-unit`, Ship to Korea + United States) and the footer links to Gumroad products. Links use `rel="sponsored nofollow noopener"` and the page shows a disclosure: “As an AliExpress Affiliate, we earn from qualifying purchases at no extra cost to you.”
+
+| Gear card | AliExpress product | Tracking link |
+| --- | --- | --- |
+| Digital Kitchen Scale (0.1 g) | 1005009615832716 | https://s.click.aliexpress.com/e/_c2xCCMol |
+| Foot Measuring Device (US / EU) | 1005010463511327 | https://s.click.aliexpress.com/e/_c3AxMQNf |
+| 8-Piece Measuring Cups & Spoons Set | 1005009305095015 | https://s.click.aliexpress.com/e/_c4av1I6h |
+| Adjustable Ring Sizer with Magnifier | 1005008775592795 | https://s.click.aliexpress.com/e/_c3dLJsPb |
+| Stainless Steel Oven Thermometer (0–400 °C) | 1005010477537367 | https://s.click.aliexpress.com/e/_c3XSJV5F |
 
 ## Local development
 

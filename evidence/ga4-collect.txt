@@ -1,0 +1,12 @@
+GA4 collect verification — Global Size & Unit Converter
+Date: 2026-12-18 (KST), live URL: https://come0100-jpg.github.io/global-size-unit-converter/
+
+1) First live load (Chrome, 1920x1080): performance.getEntriesByType('resource') included
+   https://www.googletagmanager.com/gtag/js?id=G-DNGVSZ3SN9
+   https://www.google-analytics.com/g/collect?v=2&tid=G-DNGVSZ3SN9&gtm=45je6cg1v9328421846za208zd9328421846xf1&_p=1797568941232&gcd=13l3l3l3l1l1&npa=0&dma=0&_eu=AAAAAAQ&cid=1090607171.1797565669&frm=0&ngs=1&pscdl=noapi&rcb=3&sr=1920x1080&uaa=x86&uab=64&uafvl=Chromium%3B158.0.8127.89%7CNot.A%252FBrand%3B24.0.0.0%7CGoogle%2520Chrome%3B158.0.8127.89&uam=&uamb=0&uap=Windows&uapv=19.0.0.0&uaw=0&ul=ko-kr&_s=1&sid=1797568941&sct=2&seg=0&dl=https%3A%2F%2Fcome0100-jpg.github.io%2Fglobal-size-unit-converter%2F&dt=Global%20Size%20%26%20Unit%20Converter%20%E2%80%94%20Shoe%2C%20Clothing%20%26%20Ring%20Sizes%2C%20Cooking%20Cups%2C%20Oven%20%C2%B0C%2F%C2%B0F%20and%20Everyday%20Units&en=page_view&_ss=1&tfd=603
+
+   Confirms: tid=G-DNGVSZ3SN9, en=page_view, dl=https://come0100-jpg.github.io/global-size-unit-converter/
+
+2) Final build reload (after affiliate gear + fixes): gtag.js loaded, and after ~4 s
+   the resource list contained 1 x /g/collect request with tid=G-DNGVSZ3SN9.
+   No runtime errors were recorded on any tab interaction (error / unhandledrejection listeners returned []).
